@@ -110,7 +110,13 @@ export const handlers = [
     await delay(0);
     const book = books.find((b) => b.id === params.id);
     if (!book) return HttpResponse.json({ error: "not_found" }, { status: 404 });
-    Object.assign(book, (await request.json()) as Partial<Book>);
+    const patch = (await request.json()) as Partial<Book>;
+    if (patch.borrowedBy) {
+      if (book.borrowedBy) return HttpResponse.json({ error: "already_borrowed" }, { status: 409 });
+      const loans = books.filter((b) => b.borrowedBy === patch.borrowedBy);
+      if (loans.length >= 3) return HttpResponse.json({ error: "loan_limit" }, { status: 409 });
+    }
+    Object.assign(book, patch);
     return HttpResponse.json(book);
   }),
 
