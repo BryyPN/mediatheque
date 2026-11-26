@@ -20,7 +20,14 @@ export async function http<T>(path: string, schema: z.ZodType<T>, init?: Request
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
   const text = await response.text();
-  const body: unknown = text === "" ? undefined : JSON.parse(text);
+  let body: unknown = undefined;
+  if (text !== "") {
+    try {
+      body = JSON.parse(text);
+    } catch {
+      body = undefined;
+    }
+  }
 
   if (!response.ok) {
     const error = ErrorBodySchema.safeParse(body);

@@ -1,5 +1,5 @@
 import { delay, http, HttpResponse } from "msw";
-import type { Book } from "@/features/books/api/schemas";
+import type { Book } from "@/features/books";
 import type { User } from "@/features/auth";
 
 export const lea: User = { id: "u2", email: "lea@mediatheque.fr", name: "Léa Martin", role: "member" };
